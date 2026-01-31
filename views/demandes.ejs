@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des demandes de congés</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Liste des demandes de congés</h1>
+
+    <a href="/conges/new">Nouvelle demande</a>
+    <br><br>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Employé</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+
+        <% demandes.forEach(d => { %>
+        <tr>
+            <td><%= d.id %></td>
+            <td><%= d.employee_code %></td>
+            <td><%= new Date(d.date_debut).toISOString().split('T')[0] %></td>
+            <td><%= new Date(d.date_fin).toISOString().split('T')[0] %></td>
+            <td><%= d.motif %></td>
+            <td><%= d.statut %></td>
+            <td>
+                <% if(d.statut === 'EN_ATTENTE'){ %>
+                    <a href="/conges/<%= d.id %>/edit">Modifier</a> |
+                    <form action="/conges/<%= d.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer ?');">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                <% } %>
+            </td>
+        </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
